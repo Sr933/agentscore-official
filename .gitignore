@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.uv/
+.hydra/
+outputs/
+.pytest_cache/

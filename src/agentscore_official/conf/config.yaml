@@ -1,0 +1,27 @@
+defaults:
+  - _self_
+
+run:
+  verbose: true
+
+model:
+  model_name: gpt-5
+  feature_max_rules: 6
+  feature_iterations: 100
+  feature_auc_threshold: 0.6
+  score_refine_steps: 10
+  temperature: 1.0
+  validate_clinical_plausibility: true
+  discover_interactions: true
+  enforce_diversity: true
+  score_diversification: true
+  diversify_jaccard_threshold: 0.95
+  diversify_min_pos_gain: 0.001
+  proposal_tracking: true
+  task_description: ""
+
+data:
+  x_train_path: ""
+  y_train_path: ""
+  x_test_path: ""
+  y_test_path: ""
