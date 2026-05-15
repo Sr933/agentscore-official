@@ -30,7 +30,7 @@ AgentScore uses LLM agents to discover interpretable, checklist-style clinical r
 ### Install (uv)
 
 ```bash
-cd /home/sr933/agentscore-official
+cd agentscore-official
 uv sync --dev
 ```
 
@@ -96,6 +96,18 @@ X_test, y_test = data["X_test"], data["y_test"]
 - `llm_usage_summary`
 
 ### CLI (CSV input)
+
+```bash
+agentscore-run \
+  data.x_train_path=./X_train.csv \
+  data.y_train_path=./y_train.csv \
+  data.x_test_path=./X_test.csv \
+  data.y_test_path=./y_test.csv \
+  model.model_name=gpt-5 \
+  model.task_description="Binary risk prediction for 30-day adverse event."
+```
+
+You can override any setting from `src/agentscore_official/conf/config.yaml` via Hydra CLI arguments.
 
 
 

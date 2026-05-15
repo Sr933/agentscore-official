@@ -1,6 +1,6 @@
 [project]
 name = "agentscore-official"
-version = "1.0.0"
+version = "1.0.1"
 description = "Official production release of AgentScore: run the core method on user-provided datasets."
 authors = [{ name = "AgentScore Team" }]
 readme = "README.md"

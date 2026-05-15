@@ -1,9 +1,17 @@
 import ast
+import os
 from pathlib import Path
 
 import pytest
 
-ORIGINAL = Path("/home/sr933/agentscore/src/agentscore/agents/langchain_agent.py")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC_ROOT = REPO_ROOT / "src" / "agentscore_official" / "agents"
+ORIGINAL = Path(
+    os.environ.get(
+        "AGENTSCORE_ORIGINAL_PATH",
+        str(REPO_ROOT.parent / "agentscore" / "src" / "agentscore" / "agents" / "langchain_agent.py"),
+    )
+)
 
 HELPER_FUNCS = [
     "_jaccard_similarity",
@@ -41,12 +49,8 @@ def _norm_fn_dump(fn: ast.FunctionDef) -> str:
 @pytest.mark.skipif(not ORIGINAL.exists(), reason="Original agentscore repo not found")
 def test_feature_and_scoring_functions_match_original_ast() -> None:
     original_fns = _functions_by_name(ORIGINAL)
-    new_feature = _functions_by_name(
-        Path("/home/sr933/agentscore-official/src/agentscore_official/agents/_feature_agent_core.py")
-    )
-    new_scoring = _functions_by_name(
-        Path("/home/sr933/agentscore-official/src/agentscore_official/agents/scoring_agent.py")
-    )
+    new_feature = _functions_by_name(SRC_ROOT / "_feature_agent_core.py")
+    new_scoring = _functions_by_name(SRC_ROOT / "scoring_agent.py")
 
     # Feature-agent may include UX-only runtime changes (progress/quiet logging).
     # Keep strict parity for scoring logic.
@@ -58,9 +62,7 @@ def test_feature_and_scoring_functions_match_original_ast() -> None:
 @pytest.mark.skipif(not ORIGINAL.exists(), reason="Original agentscore repo not found")
 def test_helper_functions_match_original_ast() -> None:
     original_fns = _functions_by_name(ORIGINAL)
-    helper_fns = _functions_by_name(
-        Path("/home/sr933/agentscore-official/src/agentscore_official/agents/_langchain_helpers.py")
-    )
+    helper_fns = _functions_by_name(SRC_ROOT / "_langchain_helpers.py")
 
     for name in HELPER_FUNCS:
         assert _norm_fn_dump(helper_fns[name]) == _norm_fn_dump(original_fns[name])

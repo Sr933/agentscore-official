@@ -6,3 +6,4 @@ __pycache__/
 .hydra/
 outputs/
 .pytest_cache/
+dist/
