@@ -1,23 +1,40 @@
-# AgentScore Official
+# Automatic Construction of Clinical Scoring Systems with LLM Agents (ICML 2026)
 
-![AgentScore Overview](agentscore.png)
+<p align="center">
+	<a href="./agentscore.png">
+		<img src="./agentscore.png" alt="AgentScore overview diagram" />
+	</a>
+	<br/>
+	<sub>Click image to view full-resolution.</sub>
+</p>
+
+<p align="center">
+	<b>Authors:</b> Silas Ruhrberg Estévez · Christopher Chiu · Mihaela van der Schaar
+</p>
+
+<p align="center">
+	<a href="#paper">Paper</a> •
+	<a href="#citation">BibTeX</a> •
+	<a href="#getting-started">Getting Started</a> •
+	<a href="#results">Results</a>
+</p>
+
+---
 
 Official implementation of **AgentScore**, accepted at **ICML 2026**.
 
 AgentScore uses LLM agents to discover interpretable, checklist-style clinical risk scores from tabular patient data.
 
-Paper/poster page:
-- https://icml.cc/virtual/2026/poster/62589
+## Getting Started
 
-
-## Install (uv)
+### Install (uv)
 
 ```bash
 cd /home/sr933/agentscore-official
 uv sync --dev
 ```
 
-## Quickstart (Python API)
+### Quickstart (Python API)
 
 ```python
 import pandas as pd
@@ -59,7 +76,7 @@ print(result["test_metrics"])
 print(result["score_spec"])
 ```
 
-## Synthetic Clinical Demo Dataset
+### Synthetic Clinical Demo Dataset
 
 ```python
 from agentscore_official import make_synthetic_stroke_dataset
@@ -78,30 +95,21 @@ X_test, y_test = data["X_test"], data["y_test"]
 - `debug_summary`
 - `llm_usage_summary`
 
-## CLI (CSV input)
+### CLI (CSV input)
 
-```bash
-uv run agentscore-run \
-  data.x_train_path=/path/X_train.csv \
-  data.y_train_path=/path/y_train.csv \
-  data.x_test_path=/path/X_test.csv \
-  data.y_test_path=/path/y_test.csv \
-  model.model_name=gpt-4o \
-  model.feature_iterations=100 \
-  model.feature_max_rules=6
-```
 
-## Notebook
+
+
+### Notebook
 
 See:
 - `notebooks/agentscore_quickstart.ipynb`
-- `notebooks/agentscore_mimic_af_single_split.ipynb` (loads original `trajectories.pkl` and runs one split, no CV)
 
-## LLM Setup (Built-in Backend)
+### LLM Setup (Built-in Backend)
 
 If you do not provide `chat_fn`, AgentScore uses the built-in client in `llm_client.py`.
 
-### GPT-4o (Azure OpenAI)
+#### GPT-4o (Azure OpenAI)
 
 ```bash
 export GPT4O_ENDPOINT="https://<your-resource>.openai.azure.com/"
@@ -114,7 +122,7 @@ Use in config:
 cfg = AgentScoreConfig(model_name="gpt-4o", ...)
 ```
 
-### GPT-5 (Azure OpenAI)
+#### GPT-5 (Azure OpenAI)
 
 ```bash
 export GPT5_ENDPOINT="https://<your-resource>.openai.azure.com/"
@@ -131,7 +139,7 @@ Notes:
 - `model_name="gpt5"` is also accepted.
 - GPT-5 path forces temperature behavior from the client (as in original code).
 
-### DeepSeek (OpenAI-compatible endpoint)
+#### DeepSeek (OpenAI-compatible endpoint)
 
 ```bash
 export DSV3_2_ENDPOINT="<your-deepseek-openai-compatible-endpoint>"
@@ -149,15 +157,23 @@ Optional DeepSeek tuning env vars:
 - `DSV3_2_MAX_TOKENS` (default `800`)
 - `DSV3_2_REQUEST_TIMEOUT` (seconds)
 
-### GPT-4o-mini (optional)
 
-```bash
-export GPT4Omini_ENDPOINT="https://<your-resource>.openai.azure.com/"
-export GPT4Omini_KEY="<your-api-key>"
-export GPT4Omini_DEPLOYMENT="<your-gpt-4o-mini-deployment-name>"
-```
+## Paper
 
-Use in config:
-```python
-cfg = AgentScoreConfig(model_name="gpt-4o-mini", ...)
+- Title: Automatic Construction of Clinical Scoring Systems with LLM Agents
+- Venue: International Conference on Machine Learning (ICML 2026)
+- OpenReview: https://openreview.net/forum?id=fFUI2PGaNG
+- ICML poster page: https://icml.cc/virtual/2026/poster/62589
+
+## Citation
+
+```bibtex
+@inproceedings{
+ruhrbergestevez2026agentscore,
+title={Automatic Construction of Clinical Scoring Systems with LLM Agents},
+author={Silas Ruhrberg Estévez and Christopher Chiu and Mihaela van der Schaar},
+booktitle={Forty-third International Conference on Machine Learning},
+year={2026},
+url={https://openreview.net/forum?id=fFUI2PGaNG}
+}
 ```
