@@ -21,9 +21,35 @@
 
 ---
 
-Official implementation of **AgentScore**, accepted at **ICML 2026**.
-
-AgentScore uses LLM agents to discover interpretable, checklist-style clinical risk scores from tabular patient data.
+Modern clinical practice relies on evidence-based
+guidelines implemented as compact scoring sys-
+tems composed of a small number of interpretable
+decision rules. While machine-learning models
+achieve strong performance, many fail to trans-
+late into routine clinical use due to misalignment
+with workflow constraints such as memorabil-
+ity, auditability, and bedside execution. We ar-
+gue that this gap arises not from insufficient pre-
+dictive power, but from optimizing over model
+classes that are incompatible with guideline de-
+ployment. Deployable guidelines often take the
+form of unit-weighted clinical checklists, formed
+by thresholding the sum of binary rules, but learn-
+ing such scores requires searching an exponen-
+tially large discrete space of possible rule sets.
+We introduce AgentScore, which performs se-
+mantically guided optimization in this space by us-
+ing LLMs to propose candidate rules and a deter-
+ministic, data-grounded verification-and-selection
+loop to enforce statistical validity and deploya-
+bility constraints. Across eight clinical predic-
+tion tasks, AgentScore outperforms existing
+score-generation methods and achieves AUROC
+comparable to more flexible interpretable models
+despite operating under stronger structural con-
+straints. On two additional externally validated
+tasks, AgentScore achieves higher discrimina-
+tion than established guideline-based scores.
 
 ## Getting Started
 
